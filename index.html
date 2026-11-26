@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in HR Portfolio</title>
+<meta name="description" content="Shameerah Oozeer, Senior HR Business Partner. How I use AI in HR, with a human checking every fact.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI in HR Portfolio, Shameerah Oozeer">
+<meta property="og:description" content="How a Senior HR Business Partner uses AI in HR: a traffic light for risk, a playbook, two no-code projects and a prompt builder.">
+<meta property="og:url" content="https://shameeraho.github.io/ai-for-hr/">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI in HR Portfolio, Shameerah Oozeer">
+<meta property="og:description" content="How a Senior HR Business Partner uses AI in HR: a traffic light for risk, a playbook, two no-code projects and a prompt builder.">
+<meta property="og:url" content="https://shameeraho.github.io/ai-for-hr/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm column, wide interactive panels, ink-blue and teal on cool paper. */
+:root{
+  --paper:#f4f6f9; --card:#ffffff; --ink:#14213d; --muted:#56637a; --line:#d9dfe9;
+  --accent:#0b6e6e; --accent-soft:#dff1f0;
+  --green:#1f7a45; --green-bg:#e3f4e9; --amber:#9a6200; --amber-bg:#fff1d6; --red:#b3261e; --red-bg:#fde7e5;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f1626; --card:#172036; --ink:#e8edf7; --muted:#a3afc4; --line:#2a3550;
+  --accent:#5fcfc6; --accent-soft:#143a3d;
+  --green:#6fd59a; --green-bg:#163a27; --amber:#f2bd5b; --amber-bg:#3d2f10; --red:#ff8f87; --red-bg:#472220; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172036; --ink:#e8edf7; --muted:#a3afc4; --line:#2a3550;
+  --accent:#5fcfc6; --accent-soft:#143a3d;
+  --green:#6fd59a; --green-bg:#163a27; --amber:#f2bd5b; --amber-bg:#3d2f10; --red:#ff8f87; --red-bg:#472220; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3.4vw,2.05rem);font-weight:700;margin-bottom:10px}
+h3{font-size:1.15rem;font-weight:500}
+p{margin:0 0 12px;max-width:66ch}
+.draft{background:var(--amber-bg);color:var(--amber);font-size:.85rem;text-align:center;padding:6px 12px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;padding:16px 0;font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent);text-decoration:underline}
+header.hero{padding:28px 0 36px}
+.role{font-weight:600;color:var(--accent);margin:8px 0 18px}
+.rule{display:inline-block;background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;font-size:1.1rem;font-weight:500;max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;border:1.5px solid var(--accent);background:var(--accent);color:var(--paper);font:600 .95rem var(--body);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.lead{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.steps2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sub{margin:26px 0 4px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.step .n{font:700 .8rem var(--display);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.step p{font-size:.95rem;margin:6px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.checker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.tasks button{width:100%;text-align:left;padding:9px 12px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 .95rem var(--body);cursor:pointer;display:flex;gap:10px;align-items:center}
+.tasks button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.green{background:var(--green)}.dot.amber{background:var(--amber)}.dot.red{background:var(--red)}
+.verdict{border-radius:12px;padding:16px;align-self:start;position:sticky;top:12px}
+.verdict.green{background:var(--green-bg)}.verdict.amber{background:var(--amber-bg)}.verdict.red{background:var(--red-bg)}
+.verdict .lvl{font:700 1.5rem var(--display)}
+.verdict.green .lvl{color:var(--green)}.verdict.amber .lvl{color:var(--amber)}.verdict.red .lvl{color:var(--red)}
+.verdict dl{margin:12px 0 0}.verdict dt{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:10px}
+.verdict dd{margin:2px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin-bottom:6px}.card p{font-size:.93rem;margin:0 0 8px}
+.card .check{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin:0}
+.card .check b{color:var(--ink)}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 3px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],textarea,select{width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 .95rem var(--body)}
+textarea{min-height:58px;resize:vertical}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;font:400 .86rem/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;min-height:260px}
+.warn{background:var(--red-bg);color:var(--red);border-radius:8px;padding:8px 10px;font-size:.88rem;margin-top:10px}
+.warn[hidden]{display:none}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ba div{border-radius:10px;padding:12px;font-size:.9rem}
+.ba .b{background:var(--red-bg)}.ba .a{background:var(--green-bg)}
+.ba b{display:block;margin-bottom:4px;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:14px 16px;font:500 1.05rem var(--display);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--accent);font-weight:700}
+details[open] summary::after{content:"−"}
+details .in{padding:0 16px 14px}
+details .in p{font-size:.95rem}
+label small::before{content:"\00b7  "}
+.small-note{font-size:.85rem;color:var(--muted)}
+.tag{font-size:.78rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;background:var(--card)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:.88rem;color:var(--muted)}
+ul.clean{margin:8px 0 0;padding-left:20px}
+@media (max-width:760px){.steps,.steps2,.checker,.builder,.ba{grid-template-columns:1fr}.verdict{position:static}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Sections">
+  <a href="#approach">My approach</a><a href="#checker">Traffic light</a><a href="#playbook">Playbook</a><a href="#daily">Day to day</a><a href="#projects">Projects</a><a href="#company">In a company</a><a href="#prompt">Prompt builder</a><a href="#cases">Case studies</a><a href="#ai-act">AI Act</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <h1>Shameerah Oozeer</h1>
+  <p class="role">Senior HR Business Partner · AI workflows for HR</p>
+  <p>Six years as an HR Business Partner in tech and fintech scale-ups, often the only HR person, working under French employment law across France, Spain, the Netherlands, Switzerland and Germany. Since early 2024, I have used generative AI (language models that draft, summarise and structure text from clear instructions) as a daily preparation layer in my HR work. This page shows how, and where I stop.</p>
+  <p class="rule">AI prepares, people decide, and every fact is checked on an official source before it is used.</p>
+  <p style="margin-top:14px"><b>How I handle data.</b> I give context, not names. I use anonymised or aggregated data, keep health, pay and disciplinary data out of public AI tools, and work with company-approved tools, in line with GDPR.</p>
+  <div class="cta"><a class="btn" href="#checker">Try the traffic light</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+</header>
+
+<section id="approach">
+  <h2>How my approach evolved</h2>
+  <p class="lead">I have changed tools more than once, and each change had a reason. The idea stayed the same: give the AI a persistent context so I do not re-explain it each time, and keep a human in charge of the facts.</p>
+  <div class="steps steps2">
+    <div class="step"><span class="n">ChatGPT · custom GPTs</span><h3>To standardise repeatable tasks</h3><p>I started here to save my instructions and context for recurring recruiting work, such as comparing ATS platforms and structuring interview feedback, so I did not rebuild a prompt each time.</p></div>
+    <div class="step"><span class="n">Google Gemini · Gems</span><h3>To keep several entities apart</h3><p>The companies I worked in used Google Workspace, so Gemini was the natural fit. I used it to build one assistant that holds separate, anonymised rules for each legal entity of a group.</p></div>
+    <div class="step"><span class="n">Claude · Projects</span><h3>For a wider scope</h3><p>When I took over three countries with no handover, I needed a standing workspace for long legal and policy texts, to prepare answers on absence, provident insurance and pay transparency, then check every point on official sources.</p></div>
+    <div class="step"><span class="n">Microsoft Copilot</span><h3>To work inside the company's tools</h3><p>I use it in Word, Excel, Outlook and Teams when a company runs on Microsoft 365, within the data rules its IT and data protection teams have approved.</p></div>
+  </div>
+  <p style="margin-top:14px">I do not have a favourite tool. I choose the one that fits the company's environment and the task, so I can be useful from the first day.</p>
+</section>
+
+<section id="checker">
+  <h2>Which light is it?</h2>
+  <p class="lead">My traffic light for deciding how far to take AI on a task. Pick a task to see the rule I apply.</p>
+  <div class="panel checker">
+    <ul class="tasks" id="tasks" aria-label="HR tasks"></ul>
+    <div class="verdict green" id="verdict" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="playbook">
+  <h2>Where AI helps HR</h2>
+  <p class="lead">Eight families of use, each with the check a human keeps.</p>
+  <div class="grid" id="pb"></div>
+</section>
+
+<section id="daily">
+  <h2>How I use AI in day-to-day HRBP work</h2>
+  <p class="lead">Examples are anonymised. No personal data goes into the prompt.</p>
+  <div class="grid">
+    <div class="card"><h3>Pre-meeting diagnostic briefings</h3><p>Before a 1:1 with a department head, I use AI to cross-reference anonymised, aggregated signals such as absence patterns, turnover pockets, overdue reviews and hiring bottlenecks. I arrive with hypotheses and sharp questions instead of impressions, and I can act before someone resigns or a team burns out.</p><p class="check"><b>Safeguard.</b> Aggregated data only, no group small enough to identify someone, and I recompute the key figures myself.</p></div>
+    <div class="card"><h3>Skills and role redesign</h3><p>When a scale-up reorganises, builds a function or prepares for new tools, I use AI to break roles into concrete tasks, spot overlapping responsibilities and map skill gaps against internal talent. AI does not design the org chart. My job is to spot where automation could erode entry-level learning paths or create overload, and to guide leaders through the human transition.</p><p class="check"><b>Safeguard.</b> Leaders decide, and anything that affects jobs goes through the right consultation.</p></div>
+    <div class="card"><h3>Cross-border policy comparison</h3><p>Across France, Spain, the Netherlands, Switzerland and Germany, local labour rules, collective agreements and EU directives constantly pull in different directions. I use AI to compare a draft policy or a new directive with existing handbooks and flag where local adaptation or works council consultation may be needed.</p><p class="check"><b>Safeguard.</b> I verify every point on official texts, and a local review comes before anything is applied.</p></div>
+    <div class="card"><h3>Manager coaching and difficult conversations</h3><p>Managers often put off hard conversations, such as underperformance, a change of scope or a return-to-work check-in after a long absence, until the situation escalates. I use AI to prepare the conversation, not to script it: I simulate pushback, structure a conversation guide and draft neutral documentation, so I can coach the manager on leading the human part. I also use it for the skeleton of templates and policies, such as a working-time tracking template for non-managers, an internal rulebook or a working charter, which I then edit myself.</p><p class="check"><b>Safeguard.</b> Context only, no names. HR and legal review before anything is used, and no decision about an individual comes from AI.</p></div>
+  </div>
+  <h3 class="sub">Small habits for everyday friction</h3>
+  <p>I also reach for AI for ordinary friction points, not only for big initiatives.</p>
+  <ul class="clean">
+    <li><b>Unblocking a blank page:</b> I turn rough bullet points from a messy sync with a manager into a clean follow-up agenda or action list.</li>
+    <li><b>Checking tone before a tough message:</b> I test whether a message to a manager or employee sounds too blunt, defensive or ambiguous before I send it.</li>
+    <li><b>Plain-language explanations:</b> I ask AI to explain an unfamiliar technical concept, compensation term or regulatory clause in simple words, so I can ask sharper questions, then I check it on the source.</li>
+    <li><b>Structuring messy notes:</b> after a call or a long document, I turn fragments into a clear structure that I then edit myself.</li>
+  </ul>
+  <h3 class="sub">How I refine an answer</h3>
+  <p>I rarely accept the first answer, and I do not start over. I steer with one or two follow-ups, such as "Make this half as long", "Keep the structure, drop the corporate phrasing" or "List only what comes from the text I pasted".</p>
+  <h3 class="sub">When I do not use AI</h3>
+  <p>I decide quickly when a task is faster to write myself, when a question needs a primary source or a specialist rather than a draft, and when the data should not touch a tool at all. That keeps my use of AI calm and practical.</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="lead">Two no-code AI projects built in the Coursera course "AI Agents and Creator Tools for HR Professionals". Fictional data only.</p>
+  <details open><summary>HR Interview Guide Builder</summary><div class="in">
+    <p class="tag">What it does</p><p>A workflow that turns four inputs into a standardised interview kit: role, target skills, seniority level and duration.</p>
+    <p class="tag">How it works</p><p>Five chained steps: Success Profile, Question Bank (STAR format with follow-up probes), Scoring Rubric (1, 3, 5 anchors), Pacing and Closing, and an automated Self-Check that audits the draft against the inputs before it is displayed. Each step receives the inputs and the earlier outputs.</p>
+    <p class="tag">First run</p><p>My first test came back with unfilled placeholders and a scoring guide about the wrong subject. I had typed the variables instead of inserting them from the list, and the steps were not linked. I fixed both, and I now read every output against the brief.</p>
+    <p class="tag">Human review</p><p>Every question must map to a skill, none may touch protected characteristics, and the timing must fit the real agenda.</p>
+    <p class="small-note">Example guide in the repository, marked as illustrative.</p></div></details>
+  <details><summary>HR Email Generator</summary><div class="in">
+    <p class="tag">What it does</p><p>An app that drafts an HR email from five inputs: type of email, recipient, context and key points, tone and language. I tested it on a welcome email sent a week before a new hire starts.</p>
+    <p class="tag">Placeholders</p><p>The draft uses fields such as first name, job title, department, buddy, office and equipment, modelled on standard ATS fields, so it is easy to connect to real data later. There is no live ATS connection today.</p>
+    <p class="tag">Human review</p><p>I check the date, time, place and documents, and the tone, before anything is sent. The app never sends anything itself.</p>
+    <p class="small-note">Example draft in the repository, in French, marked as illustrative.</p></div></details>
+</section>
+
+<section id="company">
+  <h2>From prototype to company use</h2>
+  <p class="lead">How I would take these two projects into a real company. This is a plan, not something I have deployed.</p>
+  <div class="grid">
+    <div class="card"><h3>1. Start with what the company has</h3><p>A custom GPT, a Gemini Gem or a Claude Project on the approved paid plan. The steps go in the instructions. One recruiting team tries it for a month.</p></div>
+    <div class="card"><h3>2. Automate only if it pays off</h3><p>A tool such as Make, Zapier or n8n can fill the draft from ATS fields, if the ATS has a connector or API. HR approves every message before it is sent.</p></div>
+    <div class="card"><h3>3. Guardrails first</h3><p>Approved accounts only, DPO consulted, candidates informed, works council (CSE) consulted where required, anonymised data to start, no AI decision on hiring, pay or discipline.</p></div>
+    <div class="card"><h3>4. Measure it</h3><p>Preparation time before and after, share of drafts needing major rewriting, and feedback from recruiters and managers.</p></div>
+  </div>
+</section>
+
+<section id="prompt">
+  <h2>How I write a prompt</h2>
+  <p class="lead">A prompt is a short brief. Fill in the fields and the card builds the prompt for you, with placeholders instead of names.</p>
+  <div class="panel builder">
+    <form id="pform" onsubmit="return false">
+      <label for="f1">Deliverable <small>what you want back</small></label><input type="text" id="f1" value="A one-page briefing">
+      <label for="f2">Reader <small>who will use it</small></label><input type="text" id="f2" value="Managing Director, no HR background">
+      <label for="f3">Purpose <small>the decision or action</small></label><input type="text" id="f3" value="Decide whether to review our retention actions">
+      <label for="f4">Facts <small>only public or anonymised</small></label><textarea id="f4">Sector: tech scale-up. Headcount range: 200 to 300. Country: France.</textarea>
+      <label for="f5">Include and avoid</label><textarea id="f5">Include sources with dates. Avoid generic advice and invented statistics.</textarea>
+      <label for="f6">Tone and language</label><input type="text" id="f6" value="Clear, neutral, English">
+      <label for="f7">Format and length</label><input type="text" id="f7" value="Five bullets and a short table, under 300 words">
+    </form>
+    <div>
+      <pre id="out" aria-live="polite"></pre>
+      <div class="warn" id="warn" hidden>This looks like it contains personal, pay, health or disciplinary data. Replace it with placeholders or ranges before using any public AI tool.</div>
+      <div class="cta"><button class="btn" id="copy" type="button">Copy prompt</button></div>
+    </div>
+  </div>
+  <div class="ba">
+    <div class="b"><b>Before</b>"Write something about employee retention."</div>
+    <div class="a"><b>After</b>Deliverable, reader, purpose, facts, what to include and avoid, tone, format, then a review step where I verify every claim myself.</div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>Case studies</h2>
+  <details open><summary>Choosing an ATS</summary><div class="in">
+    <p class="tag">Context</p><p>Engineering and product teams were overloaded, so the new tool had to be simple to run and quick to migrate.</p>
+    <p class="tag">What I did</p><p>I benchmarked options against four criteria I defined: admin complexity, total cost, migration time and transfer of the candidate database. I used AI to structure the comparison, and I made the final call myself.</p>
+    <p class="tag">Result</p><p>We moved from Greenhouse to Teamtailor, with lower cost and a better candidate experience.</p></div></details>
+  <details><summary>Interview summaries</summary><div class="in">
+    <p class="tag">What I did</p><p>Tech and sales managers had little time for debriefs. I used a structured prompt on my own anonymised interview notes to produce short, uniform candidate summaries.</p>
+    <p class="tag">Result</p><p>Time saved, more consistent feedback and better hiring discussions.</p></div></details>
+  <details><summary>Multi-entity HR assistant (Gemini)</summary><div class="in">
+    <p class="tag">What I did</p><p>Questions came from several legal entities, each with its own collective agreement and local rules. I built one Gemini Gem that identifies which entity a question concerns and applies that entity's rules. It used general rules, public texts and anonymised entity profiles: headcount range, sector, collective agreement, works council status and arrangements in place.</p>
+    <p class="small-note"><a href="https://github.com/shameeraho/ai-for-hr/blob/main/system-instructions-multi-entity-assistant.md">See an illustrative version of the instructions</a> (fictional entities).</p></div></details>
+  <details><summary>HR watch and case support (Claude Project)</summary><div class="in">
+    <p class="tag">Context</p><p>I took over three countries with no handover.</p>
+    <p class="tag">What I did</p><p>A dedicated project helped me prepare answers on a long-term absence and provident insurance, look for local support schemes and HR trends, and follow the EU Pay Transparency Directive.</p>
+    <p class="tag">Output</p><p>Summaries for the Managing Directors of France, Spain and the Netherlands, always after checking official sources.</p></div></details>
+</section>
+
+<section id="ai-act">
+  <h2>Why people keep the decisions</h2>
+  <p>The EU AI Act (Regulation 2024/1689) classes AI used for recruitment and selection, decisions on work terms, promotion, termination and performance monitoring as high-risk. The application date for these rules has been postponed, so I check the official timeline before relying on a date. Rules on AI literacy and prohibited practices already apply.</p>
+  <p>This is not legal advice. It is why I keep AI on the preparation side of HR work.</p>
+</section>
+
+<section id="learning">
+  <h2>Learning</h2>
+  <ul class="clean">
+    <li>Coursera, completed November 2026: AI for HR Specialization; AI Agents and Creator Tools for HR Professionals. <a href="https://www.coursera.org/account/accomplishments/specialization/Z47N2A7F0JFJ">View the certificate</a>.</li>
+    <li>Hands-on with no-code AI tools: an app creator and a multi-step workflow builder, applied to HR use cases.</li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Paris, France</p>
+  <p>Email: shameerah@proton.me<br>Phone: +33 6 19 70 53 96<br>LinkedIn: <a href="https://www.linkedin.com/in/shameerah/">linkedin.com/in/shameerah</a><br>GitHub: <a href="https://github.com/shameeraho">github.com/shameeraho</a></p>
+</section>
+</div>
+<footer><div class="wrap">All examples are illustrative and use no real employee data. AI tools helped me draft and edit this page; I reviewed everything.</div></footer>
+
+<script>
+const tasks=[
+ ["Research retention trends","green","Preparation with no personal data.","Ask for sources with links and dates.","I open and check every source."],
+ ["Brainstorm onboarding rituals","green","Preparation with no personal data.","Use it for options, not for decisions.","I shortlist by cost and feasibility."],
+ ["Summarise a public legal text","green","Public text, no personal data.","Ask for article numbers and quotes.","I check the summary against the official source."],
+ ["Draft a job ad","green","Content with no personal data.","Give role facts and tone, no candidate data.","HR owns the final text."],
+ ["Email employees about a policy change","amber","The text has people and legal meaning.","AI drafts, a human reviews before sending.","HR and, where needed, legal read it first."],
+ ["Translate an announcement for Spain and the Netherlands","amber","Legal terms can shift in translation.","Use AI for a first version only.","A local reviewer checks the legal terms."],
+ ["Rewrite policy wording","amber","The wording can create rights or duties.","AI proposes, a human decides.","Legal review of anything that affects rights."],
+ ["Analyse attrition on an anonymised export","amber","Aggregated data can still re-identify people.","Use ranges and anonymised exports only.","I recompute key figures and watch small groups."],
+ ["Rank or screen candidates","red","A decision about individuals, and high-risk under the EU AI Act.","No AI decision.","A person reads and decides."],
+ ["Decide a pay rise or promotion","red","A decision about individuals and pay.","No AI decision, no pay data in public tools.","A manager and HR decide with documented criteria."],
+ ["Prepare a disciplinary or dismissal file with names","red","Confidential data and legal risk.","No names or facts in a public AI tool.","HR and legal prepare it by hand."],
+ ["Summarise a named employee's medical absence","red","Health data about an identifiable person.","Do not enter it in any public AI tool.","Handle it only through the right internal process."]
+];
+const names={green:"Green",amber:"Amber",red:"Red"};
+const list=document.getElementById("tasks"),v=document.getElementById("verdict");
+function show(i){
+  const t=tasks[i];
+  [...list.querySelectorAll("button")].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  v.className="verdict "+t[1];
+  v.innerHTML='<div class="lvl">'+names[t[1]]+'</div><p style="margin:4px 0 0">'+t[2]+'</p><dl><dt>Rule</dt><dd>'+t[3]+'</dd><dt>Human check</dt><dd>'+t[4]+'</dd></dl>';
+}
+tasks.forEach((t,i)=>{
+  const li=document.createElement("li"),b=document.createElement("button");
+  b.type="button";b.setAttribute("aria-pressed","false");
+  b.innerHTML='<span class="dot '+t[1]+'"></span><span>'+t[0]+'</span>';
+  b.onclick=()=>show(i);li.appendChild(b);list.appendChild(li);
+});
+show(4);
+
+const pb=[
+ ["Search","Sourced briefing on retention trends","Source verification","Every claim needs a direct link and a publication date."],
+ ["Document analysis","Summary of a long policy or legal text","Scope and legal review","Public or anonymised documents only. Legal signs off on anything that affects employee rights."],
+ ["Content creation","Job ads, onboarding emails, policy drafts","Editorial ownership","AI drafts the structure. HR owns and approves the final wording."],
+ ["Translation","One announcement adapted for France, Spain and the Netherlands","Local validation","Native or legal review of country-specific employment terms."],
+ ["Ideation","Onboarding rituals, engagement actions","Practical filtering","Shortlist by budget, bandwidth and feasibility."],
+ ["Data analysis","Attrition and cost scenarios on anonymised exports","Data integrity","Recompute key figures by hand and remove any field that risks re-identification."],
+ ["Coding","Scripts that clean or format HR exports","Sandbox testing","Test on fictional datasets before running anything on real exports."],
+ ["Workflow automation","Onboarding reminders and draft communications","Mandatory gatekeeping","A human approves every message before it is triggered or sent."]
+];
+document.getElementById("pb").innerHTML=pb.map(p=>'<div class="card"><h3>'+p[0]+'</h3><p>'+p[1]+'</p><p class="check"><b>'+p[2]+'.</b> '+p[3]+'</p></div>').join("");
+
+const ids=["f1","f2","f3","f4","f5","f6","f7"],out=document.getElementById("out"),warn=document.getElementById("warn");
+function build(){
+  const g=i=>document.getElementById(ids[i]).value.trim()||"[to fill in]";
+  const txt="Deliverable: "+g(0)+"\nReader: "+g(1)+"\nPurpose: "+g(2)+"\nFacts (public or anonymised only): "+g(3)+"\nInclude and avoid: "+g(4)+"\nTone and language: "+g(5)+"\nFormat and length: "+g(6)+"\n\nReview: list every factual claim you made with its source. Say what you could not verify. I will check the facts myself before using anything.";
+  out.textContent=txt;
+  const all=ids.map(i=>document.getElementById(i).value).join(" ");
+  warn.hidden=!/(salary|salaire|€|eur\b|sick|maladie|medical|disciplin|dismiss|licenci|@|\b\d{2}\s?\d{2}\s?\d{2}\s?\d{2}\b)/i.test(all);
+}
+ids.forEach(i=>document.getElementById(i).addEventListener("input",build));build();
+document.getElementById("copy").onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(out.textContent);b.textContent="Copied"}catch(_){b.textContent="Select the text and copy"}
+  setTimeout(()=>b.textContent="Copy prompt",1800);
+};
+</script>
+</body>
+</html>
