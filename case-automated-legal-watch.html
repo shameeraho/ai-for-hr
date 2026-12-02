@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automated weekly watch | Shameerah Oozeer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<style>
+:root{--paper:#f7f2ec;--card:#fffdf9;--ink:#1e1526;--muted:#645672;--line:#ddd1c6;--accent:#c8431f;--display:"Cormorant Garamond",Georgia,serif;--mono:"Space Mono",ui-monospace,Menlo,monospace;--body:"Hanken Grotesk",system-ui,sans-serif}
+html[data-theme="dark"]{--paper:#1b1323;--card:#251a31;--ink:#f3ece6;--muted:#bcaac8;--line:#3d2e4d;--accent:#ff8a65}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 60px}
+.back{display:inline-block;font:700 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-bottom:26px}
+h1{font:700 clamp(2rem,6vw,3rem)/1.05 var(--display);margin:0 0 18px}
+h2{font:700 clamp(1.4rem,3.6vw,1.9rem)/1.15 var(--display);margin:34px 0 10px}
+h3{font:700 1.15rem var(--body);margin:24px 0 6px}
+a{color:var(--accent)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--card);color:var(--muted)}
+ul,ol{padding-left:22px}li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{font-family:var(--mono);font-size:.9em;background:var(--card);padding:1px 5px;border-radius:3px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+</style></head><body><div class="wrap">
+<a class="back" href="index.html">&larr; Back to the portfolio</a>
+<h1>Case study: an automated weekly watch on collective agreements and HR law</h1>
+<h2>The situation</h2>
+<p>In France, the rules that matter most to an HR partner change all the time and in many places: collective agreement wage grids, new agreements and extensions, bills going through Parliament, Cour de cassation rulings, and AI and data rules. Checking all of that by hand every week takes hours, and missing one change (a minimum wage grid falling below the legal minimum wage, a new case on working-time rules) can mean a payroll error or a wrong answer to a manager.</p>
+<h2>What I built</h2>
+<p>A weekly watch that runs by itself in Claude, every Tuesday morning (Paris time). It is a scheduled task with a detailed written brief, and each edition is saved in a Claude Project so the next one can build on the last.</p>
+<p><strong>What it covers, in priority order:</strong></p>
+<ol>
+<li>The Syntec collective agreement (IDCC 1486): salary minimums, working time and forfait jours, health, equality, remote work, extensions.</li>
+<li>The metallurgy collective agreement (IDCC 3248): minimum wage grids, negotiations, amendments.</li>
+<li>Collective agreements relevant to fintech: financial companies (IDCC 478) and banking (IDCC 2120).</li>
+<li>French labour law texts: laws, decrees, the minimum wage, the social security ceiling, social security financing bills, termination payments, leave, works councils (CSE) and redundancy rules.</li>
+<li>Case law: Cour de cassation social chamber rulings published in the bulletin, with a focus on forfait jours, harassment, dismissal, redeployment, protected employees and equal pay.</li>
+<li>HR and AI: the EU AI Act, employee data protection, pay transparency and key labour market figures.</li>
+</ol>
+<h2>How the brief is written (what makes it reliable)</h2>
+<ul>
+<li><strong>Official sources first:</strong> Légifrance, the Journal officiel, the Cour de cassation and government sites, then recognised legal publishers and law firms, then the press.</li>
+<li><strong>No invention:</strong> it must never make up a date, a case number, an amount or a link.</li>
+<li><strong>Adopted versus proposed:</strong> every item says whether it is in force, published, or only under discussion.</li>
+<li><strong>No filler:</strong> if a topic is quiet that week, it says so in one line.</li>
+<li><strong>No repeats:</strong> before searching, it reads the previous editions and only reports what is new or what changed.</li>
+<li><strong>A fixed format:</strong> the five most important points first, then one section per topic. Each item says what changes, from when, for whom, its status and, in one sentence, what it means for an HR partner, with a source link. It ends with the key dates for the next 30 days.</li>
+</ul>
+<h2>What an edition looks like</h2>
+<p>A real example is here: <a href="sample-edition-2026-12-02.html">sample edition of 2 December 2026</a>. The structure is:</p>
+<ol>
+<li>The five points that matter this week, one sentence each.</li>
+<li>Syntec, metallurgy, financial companies and banking: what changed, if anything.</li>
+<li>Labour law texts: what is in force, what is still a bill.</li>
+<li>Case law: rulings of the week and what they mean in practice.</li>
+<li>HR and AI.</li>
+<li>Dates to watch in the next 30 days.</li>
+<li>One or two current topics I can mention in a conversation to show I am up to date.</li>
+</ol>
+<h2>The rule that matters most</h2>
+<p><strong>The watch gives me leads and a first summary, not legal advice.</strong> Before I use or communicate anything, I check it on the official source. A change that affects payroll or a person goes to the payroll provider or legal counsel first.</p>
+<h2>A real correction, made on day one</h2>
+<p>When I rechecked the launch edition against sources, I found that the watch had presented the 2027 social security ceiling as fixed by an order dated 18 November. In fact the amount had only been announced, and the order was not yet published. I corrected it, removed the items I could not confirm, and added a reliability rule to the brief: nothing is presented as published or in force without seeing the official publication, estimates are labelled as estimates, and each edition ends with a count of confirmed and unconfirmed points. This is exactly why I check the official source before using anything.</p>
+<h2>What it changes</h2>
+<ul>
+<li>A few minutes to read instead of hours of searching.</li>
+<li>I see weekly changes in the agreements I work with, for example wage grids compared with the legal minimum wage.</li>
+<li>Better preparation for conversations with managers, payroll and legal counsel.</li>
+</ul>
+<p>The watch started in December 2026, so I do not claim measured results or time saved yet.</p>
+<h2>Guardrails</h2>
+<ul>
+<li>Public information only. No personal data about employees is involved.</li>
+<li>Official sources for anything I act on.</li>
+<li>A human (me) reads every edition before it is used.</li>
+<li>The brief tells the tool to say when it cannot confirm something, instead of guessing.</li>
+</ul>
+<h2>What I would improve</h2>
+<ul>
+<li>Add a column showing which entity or collective agreement each item applies to in a company with several.</li>
+<li>Keep a dated list of the sources checked for each edition.</li>
+<li>Review the first months of editions to see which sections I actually use, and remove the rest.</li>
+</ul>
+</div></body></html>

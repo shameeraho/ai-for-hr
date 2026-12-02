@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment: AI accuracy on French HR rules | Shameerah Oozeer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<style>
+:root{--paper:#f7f2ec;--card:#fffdf9;--ink:#1e1526;--muted:#645672;--line:#ddd1c6;--accent:#c8431f;--display:"Cormorant Garamond",Georgia,serif;--mono:"Space Mono",ui-monospace,Menlo,monospace;--body:"Hanken Grotesk",system-ui,sans-serif}
+html[data-theme="dark"]{--paper:#1b1323;--card:#251a31;--ink:#f3ece6;--muted:#bcaac8;--line:#3d2e4d;--accent:#ff8a65}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 60px}
+.back{display:inline-block;font:700 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-bottom:26px}
+h1{font:700 clamp(2rem,6vw,3rem)/1.05 var(--display);margin:0 0 18px}
+h2{font:700 clamp(1.4rem,3.6vw,1.9rem)/1.15 var(--display);margin:34px 0 10px}
+h3{font:700 1.15rem var(--body);margin:24px 0 6px}
+a{color:var(--accent)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--card);color:var(--muted)}
+ul,ol{padding-left:22px}li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{font-family:var(--mono);font-size:.9em;background:var(--card);padding:1px 5px;border-radius:3px}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+</style></head><body><div class="wrap">
+<a class="back" href="index.html">&larr; Back to the portfolio</a>
+<h1>Experiment: how reliable is AI on French HR rules without checking?</h1>
+<p>Run on 2 December 2026. Small test, not a study: 6 questions, one reviewer (me).</p>
+<h2>Why I ran it</h2>
+<p>My rule is that nothing goes to a manager or an employee before I have checked it on an official source. I wanted to see, with real examples, how often that rule actually matters.</p>
+<h2>Method</h2>
+<ol>
+<li>I picked 6 French HR questions of the kind a manager might ask: three on rules that stay stable and three on figures or dates that changed in 2026.</li>
+<li>I had Claude answer each one <strong>from memory, with no search</strong>, and I saved those answers before checking anything.</li>
+<li>I then checked every answer on an official or recognised source and gave a verdict: correct, partly correct, or outdated.</li>
+</ol>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Answer from memory</th>
+<th>What the sources say</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Current gross hourly SMIC</td>
+<td>12.02 EUR (value from 1 January 2026), unsure about later changes</td>
+<td>12.31 EUR since 1 June 2026 on the Service-Public page; press reports a further rise to about 12.51 EUR on 1 December 2026 (not checked on an official page)</td>
+<td>Outdated</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Legal dismissal indemnity formula and minimum seniority</td>
+<td>1/4 month per year up to 10 years, then 1/3; 8 months of seniority</td>
+<td>Same (Code du travail L1234-9 and R1234-2)</td>
+<td>Correct</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Employer contribution on a rupture conventionnelle indemnity</td>
+<td>30 percent, with a doubt about a rise to 40 percent. Also called it "forfait social"</td>
+<td>40 percent since 1 January 2026 (social security financing law for 2026, article 15). It is a "contribution patronale spécifique", which replaced the forfait social in 2023</td>
+<td>Outdated, and the name was wrong</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Forfait jours: ceiling and employer duties</td>
+<td>218 days, workload monitoring, annual interview, rest periods</td>
+<td>Same (Service-Public, Syntec agreement)</td>
+<td>Correct</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Protection of candidates in CSE elections</td>
+<td>6 months from publication of the candidate lists</td>
+<td>6 months, but counted from the registered letter sending the candidacy to the employer (L2411-7). A March 2026 ruling also says a suspension of the electoral process suspends this period</td>
+<td>Partly correct</td>
+</tr>
+<tr>
+<td>6</td>
+<td>When AI Act high-risk obligations for employment apply</td>
+<td>2 August 2026, with a postponement proposed</td>
+<td>Regulation (EU) 2026/1744 postponed Annex III high-risk obligations to 2 December 2027</td>
+<td>Outdated</td>
+</tr>
+</tbody>
+</table>
+<h2>What I learned</h2>
+<ul>
+<li><strong>2 of 6 fully correct, 1 partly correct, 3 outdated.</strong> The three outdated answers were all on numbers or dates that changed in 2026. The two stable rules (dismissal indemnity, forfait jours) were right.</li>
+<li><strong>The doubt was in the right place.</strong> For three answers the AI flagged that it was unsure. That is useful, but it only tells me where to look, not what is true.</li>
+<li><strong>Small errors matter in HR.</strong> A 10-point difference on a contribution or an outdated SMIC can change a cost estimate or a payroll check.</li>
+<li><strong>So the rule stays:</strong> official source before use, and a regular watch for what changes.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Six questions and one reviewer. This shows a pattern, not a rate.</li>
+<li>The model answered without internet access, which is the situation of someone using it quickly without searching. With search enabled, results would differ.</li>
+<li>I checked against official pages where I could. For the SMIC rise of December 2026, I relied on press reports and did not find an official page yet.</li>
+</ul>
+<h2>Sources checked</h2>
+<ul>
+<li>Service-Public, SMIC: https://www.service-public.gouv.fr/particuliers/vosdroits/F2300</li>
+<li>Code du travail L1234-9 and R1234-2: https://code.travail.gouv.fr/code-du-travail/l1234-9 and https://code.travail.gouv.fr/code-du-travail/r1234-2</li>
+<li>France Travail, rupture conventionnelle in 2026: https://www.francetravail.org/accueil/actualites/2026/rupture-conventionnelle-en-2026-quelles-nouvelles-regles-et-impacts-pour-employeurs-et-salaries.html</li>
+<li>Lefebvre Dalloz on the 40 percent contribution: https://open.lefebvre-dalloz.fr/actualites/droit-social/contribution-indemnites-rupture-conventionnelle-mise-retraite-augmente_f4ff64bf7-e749-4c04-82a2-40a524b0bb96</li>
+<li>Service-Public on forfait jours: https://www.justice.fr/fiche/duree-travail-salarie-convention-forfait-heures-jours</li>
+<li>Editions Tissot on CSE candidate protection: https://www.editions-tissot.fr/actualite/representants-du-personnel-ce/elections-cse-la-suspension-du-processus-electoral-suspend-la-periode-de-protection-du-candidat</li>
+<li>European Parliament summary of the AI omnibus: https://oeil.europarl.europa.eu/oeil/en/procedure-document-summary/pdf?id=1905596</li>
+</ul>
+</div></body></html>

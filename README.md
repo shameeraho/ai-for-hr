@@ -42,7 +42,7 @@ How I would take them into a company: [from prototype to company use](company-us
 
 ## About this work
 
-I wrote the structure, the examples and the judgement calls of this portfolio. AI tools helped me draft and edit, and I reviewed everything. No course material is reproduced here.
+I wrote the structure, the examples and the judgement calls. AI tools helped me draft and edit, and I reviewed everything. Learning source: AI for HR courses on Coursera (completed November 2026). No course material is reproduced here.
 
 Contact: shameerah@proton.me · [LinkedIn](https://www.linkedin.com/in/shameerah/) · [Book a 30-minute call](https://cal.com/shameerah/30min)
 
