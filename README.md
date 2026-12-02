@@ -8,7 +8,7 @@ What is inside:
 2. Two no-code AI projects with illustrative outputs: an interview guide builder and an HR email generator.
 3. Case studies, including an automated weekly watch on collective agreements and HR law, and an illustrative system prompt for a multi-entity HR assistant.
 
-By Shameerah Oozeer, Senior HR Business Partner (Paris). Six years in tech and fintech scale-ups, French employment law, multi-country HR.
+By Shameerah Oozeer, Senior HR Business Partner (Paris). Ten years of professional experience, six of them in HR in tech and fintech scale-ups, often as the only HR person. French employment law, multi-country HR.
 
 This repository shows how I use AI to prepare HR work, with clear limits: no real employee data, human review on anything with legal or employment consequences, and sources for every claim.
 

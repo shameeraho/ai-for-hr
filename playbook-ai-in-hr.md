@@ -1,6 +1,6 @@
 # AI in HR: my practical playbook
 
-I am an HR Business Partner with six years in tech and fintech scale-ups, working under French employment law and across several European countries. This playbook is how I decide where AI helps in HR work, where it does not, and what a human must always check.
+I am a senior HR Business Partner with ten years of professional experience, six of them in HR in tech and fintech scale-ups, usually as the only HR person, under French employment law and across several European countries. This playbook is how I decide where AI helps in HR work, where it does not, and what a human must always check.
 
 It is based on what I learned in the AI for HR courses on Coursera and on my daily HR practice. The examples are written for a French and European context. All examples are illustrative and use no real employee data.
 
