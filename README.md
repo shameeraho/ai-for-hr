@@ -6,7 +6,7 @@ What is inside:
 
 1. An interactive site: a traffic light for AI risk in HR, a playbook, a prompt builder and day-to-day use cases.
 2. Two no-code AI projects with illustrative outputs: an interview guide builder and an HR email generator.
-3. Case studies, and an illustrative system prompt for a multi-entity HR assistant.
+3. Case studies, including an automated weekly watch on collective agreements and HR law, and an illustrative system prompt for a multi-entity HR assistant.
 
 By Shameerah Oozeer, Senior HR Business Partner (Paris). Six years in tech and fintech scale-ups, French employment law, multi-country HR.
 
@@ -25,8 +25,9 @@ The same idea across several tools: give the AI a persistent context so I do not
 
 1. **ChatGPT custom GPTs (from 2024):** [choosing an ATS and summarising interviews](case-ats-and-interviews.md).
 2. **Google Gemini (a Gem for a multi-entity group):** [a context-aware HR assistant](case-gemini-assistant.md).
-3. **Claude Projects:** [HR watch and case support across three countries](case-hr-watch.md), and a structured project to run my own job search.
+3. **Claude Projects:** [HR watch and case support across three countries](case-hr-watch.md), a structured project to run my own job search, and [an automated weekly watch on collective agreements and HR law](case-automated-legal-watch.md) that runs every Tuesday.
 4. **Microsoft Copilot:** used inside Microsoft 365 environments (Word, Excel, Outlook, Teams), within the data rules approved by the company.
+5. **Experiment:** [how reliable is AI on French HR rules without checking?](experiment-ai-accuracy-test.md) Six questions answered from memory, then checked against official sources.
 
 ## Projects
 
@@ -43,4 +44,6 @@ How I would take them into a company: [from prototype to company use](company-us
 
 I wrote the structure, the examples and the judgement calls. AI tools helped me draft and edit, and I reviewed everything. Learning source: AI for HR courses on Coursera (completed November 2026). No course material is reproduced here.
 
-Contact: shameerah@proton.me · [LinkedIn](https://www.linkedin.com/in/shameerah/)
+Contact: shameerah@proton.me · [LinkedIn](https://www.linkedin.com/in/shameerah/) · [Book a 30-minute call](https://cal.com/shameerah/30min)
+
+_Last updated: December 2026._
