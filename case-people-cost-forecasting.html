@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People Cost Forecasting | Shameerah Oozeer</title>
+<meta name="description" content="A fully synthetic people cost model: assumptions, scenarios, variance analysis and reconciliation.">
+
+<link rel="canonical" href="https://shameeraho.github.io/ai-for-hr/case-people-cost-forecasting.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1b1323">
+<link rel="stylesheet" href="assets/case.css">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+<a class="back" href="index.html#portfolio">&larr; Back to the portfolio</a>
+<p class="kicker">Selected HR project · Finance meets HR</p>
+<h1>People Cost Forecasting</h1>
+<ul class="badges" aria-label="Status"><li class="badge">Inspired by professional experience</li><li class="badge">Synthetic demonstration</li><li class="badge">Synthetic data</li></ul>
+<p>The model demonstrates how HR can consolidate personnel costs, compare workforce scenarios, identify budget variances and reconcile employer costs.</p>
+<h2>At a glance</h2>
+<ul>
+<li><b>Business problem:</b> HR decisions on hiring, pay and benefits have to be translated into a budget that leaders can discuss.</li>
+<li><b>My contribution:</b> I designed the model structure and the checks, and wrote the verification script.</li>
+<li><b>Approach:</b> gross pay, employer charges, benefits and employer cost kept separate, with workforce scenarios, variance analysis and a reconciliation that closes to zero.</li>
+<li><b>Deliverable:</b> a 120-row synthetic dataset, a verification script and this results page.</li>
+<li><b>Outcome:</b> a working method for consolidating personnel cost, comparing scenarios and explaining variances. It is a demonstration on synthetic data, not a result obtained at an employer.</li>
+<li><b>Limitations and safeguards:</b> all data is fictional, to protect confidentiality. The 42% employer-charges rate is an assumption, not a statutory rate. The model is simplified.</li>
+</ul>
+
+<p class="note"><b>Where it comes from.</b> This demonstration is inspired by a 2026 personnel cost forecast for France that I built in a previous role: monthly cost per employee and team totals, including employer charges, meal vouchers and health insurance, used in a leadership presentation. No real figure, rate or team appears on this page.</p>
+<p class="note"><b>Read this first.</b> Everything on this page is <b>synthetic</b>. The company, the teams, the salaries, the rates and the figures are invented to show a method. They are not data from any employer, and the 42% employer-charges rate is a round assumption for the demonstration, not a statutory rate.</p>
+<h2>The business question</h2>
+<p>A manager asks: "If we hire as planned, what will people cost us this year, and what happens if we freeze hiring or raise pay more than planned?" An HR Business Partner is expected to answer with a number, the assumptions behind it, and the risks, not with a feeling.</p>
+<h2>My role in this demonstration</h2>
+<p>I define the assumptions, build the model, check every calculation myself and reconcile the forecast with a (synthetic) payroll extract. AI helps me draft the structure and test formulas. It does not set the assumptions and it does not sign off a number.</p>
+<h2>Assumptions (all illustrative)</h2>
+<ul>
+<li>Four teams, 28 people at 1 January: Engineering 12 (€4,800 gross a month), Sales 8 (€4,200), Support 5 (€3,300), G&amp;A 3 (€4,500).</li>
+<li>Employer charges: 42% of gross pay (assumption). Meal vouchers, employer share: €90 a month. Health cover, employer share: €45 a month.</li>
+<li>Pay rise of 3.0% on 1 July (budget). Hires are assumed to start on the 1st of the month. Leavers are assumed to leave without a payout, notice or severance. Hires: Engineering on 1 March and 1 September, Sales on 1 April. One Support leaver on 15 June, no backfill.</li>
+</ul>
+<h2>From gross pay to employer cost: March, by team</h2>
+<p>Three notions are kept apart. <b>Gross pay</b> is the salary before employee contributions. <b>Employer charges</b> are the employer contributions, here an assumed 42% of gross pay. <b>Employer cost</b> is gross pay plus charges plus the employer share of benefits.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1, scrollable"><table><caption>March, re-forecast, euros, synthetic data</caption>
+<thead><tr><th>Team</th><th class="n">Heads</th><th class="n">Gross pay</th><th class="n">Charges (42%)</th><th class="n">Benefits (€135 each)</th><th class="n">Employer cost</th></tr></thead><tbody><tr><td>Engineering</td><td class='n'>13</td><td class='n'>62 400</td><td class='n'>26 208</td><td class='n'>1 755</td><td class='n'>90 363</td></tr><tr><td>Sales</td><td class='n'>8</td><td class='n'>33 600</td><td class='n'>14 112</td><td class='n'>1 080</td><td class='n'>48 792</td></tr><tr><td>Support</td><td class='n'>5</td><td class='n'>16 500</td><td class='n'>6 930</td><td class='n'>675</td><td class='n'>24 105</td></tr><tr><td>G&A</td><td class='n'>3</td><td class='n'>13 500</td><td class='n'>5 670</td><td class='n'>405</td><td class='n'>19 575</td></tr>
+<tr><th>Total</th><th class="n">29</th><th class="n">126 000</th><th class="n">52 920</th><th class="n">3 915</th><th class="n">182 835</th></tr></tbody></table></div>
+<p>Over the full year the re-forecast of 2 267 141 splits into gross pay 1 563 018, employer charges 656 468 and benefits 47 655. Benefits are counted for every person on the payroll in the month, with no proration. Pay is prorated only for the June departure in the payroll extract.</p>
+<h2>Budget compared with re-forecast, full year</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2, scrollable"><table><caption>Monthly employer cost in euros, synthetic data</caption>
+<thead><tr><th>Month</th><th class="n">Heads (budget)</th><th class="n">Heads (forecast)</th><th class="n">Budget</th><th class="n">Re-forecast</th><th class="n">Difference</th></tr></thead><tbody><tr><td>Jan</td><td class='n'>28</td><td class='n'>28</td><td class='n'>175 884</td><td class='n'>175 884</td><td class='n'>0</td></tr><tr><td>Feb</td><td class='n'>28</td><td class='n'>28</td><td class='n'>175 884</td><td class='n'>175 884</td><td class='n'>0</td></tr><tr><td>Mar</td><td class='n'>29</td><td class='n'>29</td><td class='n'>182 835</td><td class='n'>182 835</td><td class='n'>0</td></tr><tr><td>Apr</td><td class='n'>30</td><td class='n'>30</td><td class='n'>188 934</td><td class='n'>188 934</td><td class='n'>0</td></tr><tr><td>May</td><td class='n'>30</td><td class='n'>30</td><td class='n'>188 934</td><td class='n'>188 934</td><td class='n'>0</td></tr><tr><td>Jun</td><td class='n'>30</td><td class='n'>30</td><td class='n'>188 934</td><td class='n'>188 934</td><td class='n'>0</td></tr><tr><td>Jul</td><td class='n'>30</td><td class='n'>29</td><td class='n'>194 481</td><td class='n'>189 519</td><td class='n'>-4 962</td></tr><tr><td>Aug</td><td class='n'>30</td><td class='n'>29</td><td class='n'>194 481</td><td class='n'>189 519</td><td class='n'>-4 962</td></tr><tr><td>Sep</td><td class='n'>31</td><td class='n'>30</td><td class='n'>201 636</td><td class='n'>196 674</td><td class='n'>-4 962</td></tr><tr><td>Oct</td><td class='n'>31</td><td class='n'>30</td><td class='n'>201 636</td><td class='n'>196 674</td><td class='n'>-4 962</td></tr><tr><td>Nov</td><td class='n'>31</td><td class='n'>30</td><td class='n'>201 636</td><td class='n'>196 674</td><td class='n'>-4 962</td></tr><tr><td>Dec</td><td class='n'>31</td><td class='n'>30</td><td class='n'>201 636</td><td class='n'>196 674</td><td class='n'>-4 962</td></tr>
+<tr><th>Year</th><td></td><td></td><th class="n">2 296 910</th><th class="n">2 267 141</th><th class="n">-29 769</th></tr></tbody></table></div>
+<p>The budget assumed no leaver. The re-forecast includes the June departure, which lowers the year by about €29 769.</p>
+<h2>Scenarios on the re-forecast</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3, scrollable"><table><caption>Annual employer cost in euros, synthetic data</caption>
+<thead><tr><th>Scenario</th><th class="n">Annual cost</th><th class="n">Against re-forecast</th></tr></thead><tbody>
+<tr><td>Re-forecast (base)</td><td class="n">2 267 141</td><td class="n">0</td></tr>
+<tr><td>Hiring freeze: the September Engineering hire is cancelled</td><td class="n">2 238 519</td><td class="n">-28 622</td></tr>
+<tr><td>Pay rise of 4.5% instead of 3.0% on 1 July</td><td class="n">2 283 767</td><td class="n">16 627</td></tr></tbody></table></div>
+<h2>Variance analysis and reconciliation (first half)</h2>
+<p>I compare the re-forecast with a synthetic payroll extract for January to June. The gap must be fully explained, not just noted.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 4, scrollable"><table><caption>Forecast against synthetic payroll, euros</caption>
+<thead><tr><th>Month</th><th class="n">Forecast</th><th class="n">Payroll extract</th><th class="n">Gap</th></tr></thead><tbody><tr><td>Jan</td><td class='n'>175 884</td><td class='n'>175 884</td><td class='n'>0</td></tr><tr><td>Feb</td><td class='n'>175 884</td><td class='n'>175 884</td><td class='n'>0</td></tr><tr><td>Mar</td><td class='n'>182 835</td><td class='n'>182 835</td><td class='n'>0</td></tr><tr><td>Apr</td><td class='n'>188 934</td><td class='n'>182 835</td><td class='n'>6 099</td></tr><tr><td>May</td><td class='n'>188 934</td><td class='n'>188 934</td><td class='n'>0</td></tr><tr><td>Jun</td><td class='n'>188 934</td><td class='n'>186 591</td><td class='n'>2 343</td></tr>
+<tr><th>H1</th><th class="n">1 101 405</th><th class="n">1 092 963</th><th class="n">8 442</th></tr></tbody></table></div>
+<ul>
+<li><b>April, €6 099:</b> the Sales hire started on 1 May, not 1 April. Pay, charges, meal vouchers and health cover for one month were not incurred.</li>
+<li><b>June, €2 343:</b> the leaver was paid for half a month, while the forecast assumed a full month.</li>
+<li><b>Check:</b> 6 099 + 2 343 = 8 442. The unexplained difference is €0.</li>
+</ul>
+<h2>Controls on the calculation</h2>
+<ul>
+<li>One cell recomputed by hand with a separate formula (Engineering, March: 13 people × €4,800 × 1.42 + 13 × €135 = €90,363). The two results match.</li><li>In the CSV, every row satisfies charges = 42% × gross pay and cost = gross + charges + benefits. A short script, <a href="synthetic-data/verify_people_cost.py">verify_people_cost.py</a>, checks this on all 120 rows and re-adds the totals shown on this page. It uses only the Python standard library.</li>
+<li>Team totals add up to the company total, and the twelve months add up to the year.</li>
+<li>The reconciliation above closes to zero.</li>
+</ul>
+<p>The dataset is published as <a href="synthetic-data/people-cost-model-synthetic.csv">a CSV file</a> so anyone can recompute it. It has three scenarios: the budget, the re-forecast and the January to June payroll extract.</p><p><b>Synthetic assumption or real rule?</b> Everything above is an assumption chosen for the demonstration. The 42% is a round figure and is not a statutory contribution rate. Real employer contributions depend on the salary level, the sector, the collective agreement and the current rules, and are checked on official sources (URSSAF, BOSS) before any real forecast.</p>
+<h2>Responsible use of AI</h2>
+<p>AI helps with structure and with testing formulas. Real pay data never goes into a public AI tool. Every figure on a real forecast is recalculated and reconciled against payroll before it is shared.</p>
+<h2>Limits</h2>
+<ul><li>A simplified model: no bonuses, no social-security ceilings, no seniority effects, no part-time work, no tax credits.</li>
+<li>The rates are round numbers. A real model uses the current legal and collective-agreement rates, verified on official sources.</li>
+<li>This demonstrates a method. It is not a result obtained at an employer.</li></ul>
+
+<footer>Shameerah Oozeer · Senior HR Business Partner | France &amp; EMEA · Working languages: French &amp; English · Last updated: December 2026</footer>
+</main></body></html>

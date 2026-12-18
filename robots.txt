@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shameeraho.github.io/ai-for-hr/sitemap.xml

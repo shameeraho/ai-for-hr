@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People Analytics and eNPS | Shameerah Oozeer</title>
+<meta name="description" content="A fully synthetic employee survey analysis: period comparison, themes, confidentiality rules and action plan.">
+
+<link rel="canonical" href="https://shameeraho.github.io/ai-for-hr/case-people-analytics-enps.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1b1323">
+<link rel="stylesheet" href="assets/case.css">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+<a class="back" href="index.html#portfolio">&larr; Back to the portfolio</a>
+<p class="kicker">Selected HR project · Data meets people</p>
+<h1>People Analytics &amp; eNPS</h1>
+<ul class="badges" aria-label="Status"><li class="badge">Synthetic demonstration</li><li class="badge">Synthetic data</li></ul>
+<p>The analysis demonstrates how employee feedback can be translated into management insights and prioritised action plans while accounting for confidentiality and statistical limitations.</p>
+<h2>At a glance</h2>
+<ul>
+<li><b>Business problem:</b> survey scores alone do not tell managers where the problems are or what to do about them.</li>
+<li><b>My contribution:</b> I designed the reading rules, the confidentiality rules and the action plan.</li>
+<li><b>Approach:</b> two survey periods, response rates and margins of error per team, themes in comments, and recommendations that managers own.</li>
+<li><b>Deliverable:</b> this analysis, with a prioritised action plan.</li>
+<li><b>Outcome:</b> the rise in the score from +12 to +23 is read as a signal to check within the margin of error, not as proof of improvement. It is a demonstration on synthetic data, not a result obtained at an employer.</li>
+<li><b>Limitations and safeguards:</b> all data is fictional. Even groups of 20 to 35 respondents give a wide margin of error, and free-text themes are a reading aid, not a measurement.</li>
+</ul>
+
+<p class="note"><b>Read this first.</b> This is a <b>synthetic</b> demonstration. The company, the teams, the scores and the comments are invented. No result here was obtained at an employer. My real experience with survey analysis is described separately in the portfolio and is not shown here.</p>
+<h2>The business question</h2>
+<p>An employee survey has run twice. Leaders ask: "Are things getting better, where are the problems, and what do we do about them?" The risk is to over-read small differences, or to expose individuals in small groups.</p>
+<h2>My role in this demonstration</h2>
+<p>I design the reading rules, check the arithmetic, decide what can be shown without identifying anyone, and turn findings into actions that managers own. AI can propose a first grouping of free-text comments. I review a sample before any theme is used.</p>
+<h2>Scores by team</h2>
+<p>eNPS is the share of promoters (scores 9 and 10) minus the share of detractors (scores 0 to 6), on a scale from −100 to +100.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1, scrollable"><table><caption>Synthetic survey, 96 employees in spring and 98 in autumn</caption>
+<thead><tr><th>Team</th><th class="n">Responses (spring)</th><th class="n">eNPS (spring)</th><th class="n">Responses (autumn)</th><th class="n">eNPS (autumn)</th><th class="n">Change</th><th class="n">Margin of error (95%) on the change</th></tr></thead><tbody><tr><td>Engineering</td><td class='n'>32 of 36 (89%)</td><td class='n'>+3</td><td class='n'>34 of 36 (94%)</td><td class='n'>+24</td><td class='n'>+21</td><td class='n'>±37</td></tr><tr><td>Sales</td><td class='n'>20 of 22 (91%)</td><td class='n'>+5</td><td class='n'>22 of 24 (92%)</td><td class='n'>+9</td><td class='n'>+4</td><td class='n'>±48</td></tr><tr><td>Support</td><td class='n'>20 of 22 (91%)</td><td class='n'>+20</td><td class='n'>20 of 22 (91%)</td><td class='n'>+25</td><td class='n'>+5</td><td class='n'>±47</td></tr><tr><td>G&A</td><td class='n'>12 of 16 (75%)</td><td class='n'>+33</td><td class='n'>12 of 16 (75%)</td><td class='n'>+42</td><td class='n'>+9</td><td class='n'>±51</td></tr><tr><th>Company</th><th class='n'>84 of 96 (88%)</th><th class='n'>+12</th><th class='n'>88 of 98 (90%)</th><th class='n'>+23</th><th class='n'>+11</th><th class='n'>±23</th></tr></tbody></table></div>
+<p>The team sizes above are invented for the demonstration. The margin of error is an approximation based on the sampling variability of the score (normal approximation, treating respondents as a random sample). It is a reading aid, not a formal test. It ignores non-response bias: people who do not answer may feel differently.</p>
+<p>This company (96 to 98 employees) is a different fictional company from the one in the cost forecasting demonstration (28 people). The two pages are independent.</p>
+<h2>Observations, interpretations and recommendations</h2>
+<p>I keep three levels apart, because mixing them is how a survey gets over-read.</p>
+<ul>
+<li><b>Observation (what the data shows):</b> the company score moved from +12 to +23, a change of +11. Engineering moved from +3 to +24. Sales moved from +5 to +9.</li>
+<li><b>Interpretation (what it may mean):</b> the company and Engineering scores went up, but the margin of error on the change is about ±23 points for the company and wider for each team. The rise is therefore <b>a signal to check, not a proven improvement</b>. The Engineering rise is the largest and the most worth exploring, but with 32 and 34 responses it cannot be called established. Sales did not clearly change.</li>
+<li><b>Recommendation (what I would do):</b> do not announce a success. Share the numbers with their uncertainty, ask Engineering managers what changed in the period, and check at the next survey whether the level holds.</li>
+<li><b>Confidentiality rule used here:</b> a group with fewer than 8 responses is not shown. This is my working choice for the demonstration, not a legal threshold. A real rule is agreed with the DPO and with the works council where there is one. Here the smallest group has 12 responses, so no team is hidden, and I would still avoid cutting further (by age, seniority or location) because that is where people become identifiable.</li>
+</ul>
+<h2>Themes in comments</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2, scrollable"><table><caption>Number of comments by main theme (one theme per comment), synthetic</caption>
+<thead><tr><th>Theme</th><th class="n">Spring</th><th class="n">Autumn</th><th class="n">Change</th></tr></thead><tbody><tr><td>Workload</td><td class='n'>22</td><td class='n'>14</td><td class='n'>-8</td></tr><tr><td>Career growth</td><td class='n'>15</td><td class='n'>17</td><td class='n'>+2</td></tr><tr><td>Manager feedback</td><td class='n'>12</td><td class='n'>9</td><td class='n'>-3</td></tr><tr><td>Tools and processes</td><td class='n'>9</td><td class='n'>6</td><td class='n'>-3</td></tr><tr><td>Pay clarity</td><td class='n'>7</td><td class='n'>11</td><td class='n'>+4</td></tr></tbody></table></div>
+<p>Observation: workload comments fell from 22 to 14, and comments about pay clarity rose from 7 to 11. Interpretation: possible leads, to explore in conversations, not conclusions. The counts come from comments classified with AI support and a human review of a sample.</p>
+<h2>Recommendations to managers and action plan (example)</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3, scrollable"><table><thead><tr><th>Finding</th><th>Action</th><th>Owner</th><th>Review date</th></tr></thead><tbody>
+<tr><td>Pay clarity comments rising</td><td>Explain how pay ranges and reviews work in a team meeting. Publish a one-page summary.</td><td>Head of People with team leads</td><td>Next quarter</td></tr>
+<tr><td>Sales score broadly unchanged (+5 to +9, within the margin of error)</td><td>Run two listening sessions before drawing conclusions. No action based on the score alone.</td><td>Sales director with HRBP</td><td>Within 6 weeks</td></tr>
+<tr><td>Career growth is the most frequent theme in autumn (17 of 57 comments)</td><td>Add a career conversation to each manager's calendar.</td><td>HRBP</td><td>Next survey</td></tr></tbody></table></div>
+<p>Each action has one owner and one date, and the next survey checks whether it worked.</p>
+<h2>Limits</h2>
+<ul>
+<li>Even groups of 20 to 35 respondents give a wide margin of error. A change of a few points, or even ten, can be noise. I do not treat it as a trend until it repeats.</li><li>The two periods have different respondents. I cannot say whether the same people changed their minds.</li>
+<li>Free-text comments are classified by theme with AI support and human review of a sample. A classification is a reading aid, not a measurement.</li>
+<li>eNPS says how people feel. It does not say why, and it does not replace conversations.</li>
+<li>Real survey data stays inside the company's approved tools. Nothing identifiable is put into a public AI tool.</li></ul>
+
+<footer>Shameerah Oozeer · Senior HR Business Partner | France &amp; EMEA · Working languages: French &amp; English · Last updated: December 2026</footer>
+</main></body></html>
